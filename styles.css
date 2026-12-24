@@ -7,6 +7,7 @@
   min-inline-size: 0;
   min-block-size: 0;
 }
+.workbench-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
 .workbench-layout { gap: 1rem; }
 .workbench-table-region { flex: 1 1 0; flex-direction: column; gap: 0.75rem; }
 .workbench-pagination {

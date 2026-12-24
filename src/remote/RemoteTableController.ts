@@ -70,6 +70,10 @@ export class RemoteTableController {
   }
   getSnapshot = (): RemoteSnapshot => this.state
   hasDrafts = () => this.drafts.size > 0
+  discardDrafts() {
+    this.drafts.clear()
+    this.publish({})
+  }
   /** A coordinated current operation reports the same protected-state denial as an ordinary read. */
   denyAccess(problem: Extract<import('../contracts/index.js').TableProblem, { code: 'accessDenied' }>) {
     return this.fail(new RemoteTableError(problem), this.generation)
@@ -715,7 +719,11 @@ export class RemoteTableController {
       setProblem: (problem: TableProblem | undefined) => {
         if (guard()) return
         const draft = this.drafts.get(draftOwner)
-        if (draft) { this.drafts.set(draftOwner, immutable({ ...draft, problem })); this.publish({}) }
+        if (draft) {
+          this.drafts.set(draftOwner, immutable({ ...draft, problem,
+            requiresReview: draft.requiresReview || problem?.status === 412 }))
+          this.publish({})
+        }
       },
       discard: () => {
         const stopped = guard()

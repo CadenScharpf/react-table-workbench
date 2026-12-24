@@ -1,3 +1,4 @@
+export { createHttpTableTransport } from './http.js'
 export type * from './types.js'
 export { RemoteTableError, RemoteWorkingAcknowledgementError } from './types.js'
 export { remoteTableKeys } from './queryKeys.js'

@@ -61,6 +61,7 @@ export function RemoteRowEditor({ edit, definition, fieldEditors = {}, active, o
       if (mounted.current !== edit) return
       if (result.kind === 'accepted') onClose()
       else if (result.kind === 'rejected') {
+        setReview(undefined)
         edit.setProblem(result.problem)
         setTransientProblem(result.problem)
         setError(result.problem ? null : 'The row change could not be saved. Your draft remains here.')

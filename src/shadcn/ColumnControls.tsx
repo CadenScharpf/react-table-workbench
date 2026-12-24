@@ -104,7 +104,7 @@ export function ColumnControls({
       layout.get(id)?.visible === false ? "Hidden" : undefined,
     disabled,
   };
-  const sorting = policy.sorting ? (
+  const sorting = policy.sorting && definition.columns.some(column => column.sortable) ? (
     <SortRules
       {...rules}
       sorts={view.sorts}
@@ -118,7 +118,7 @@ export function ColumnControls({
       }}
     />
   ) : null;
-  const grouping = policy.grouping ? (
+  const grouping = policy.grouping && definition.columns.some(column => column.groupable) ? (
     <GroupRules
       {...rules}
       groupBy={view.groupBy}
@@ -234,7 +234,8 @@ export function ColumnControls({
     );
   return (
     <>
-      <Popover>
+      {(policy.columnVisibility || policy.columnPinning || policy.columnSizing ||
+        policy.columnReordering || policy.columnRenaming) && <Popover>
         <PopoverTrigger asChild>
           <Button
             type="button"
@@ -252,7 +253,7 @@ export function ColumnControls({
         >
           {content}
         </PopoverContent>
-      </Popover>
+      </Popover>}
       {sorting && (
         <Popover>
           <PopoverTrigger asChild>

@@ -2,6 +2,24 @@
 
 A React toolkit for local and remote tables. The core uses TanStack Table to coordinate sorting, pagination, column widths, visibility, order, and pinning. The optional renderer adds table controls, row panels, and editors. Its accessible primitives use Radix UI.
 
+## Connect a remote table
+
+Build the package with `pnpm build`. With React Query installed, mount the component under your application's `QueryClientProvider`.
+
+```tsx
+import { RemoteTableWorkbench } from '@cadenscharpf/react-table-workbench/shadcn'
+import '@cadenscharpf/react-table-workbench/styles.css'
+
+export function Customers() {
+  return <RemoteTableWorkbench source="/api/customers"
+    identity={{ principal: 'anonymous', table: 'customers', context: {} }} />
+}
+```
+
+The URL supplies GET `bootstrap` and POST `query`. The component loads the authorized schema, binds the renderer and disconnects on unmount. Identity scopes the client cache. Resolve authorization separately on the server.
+
+To customize transport, memoize `createHttpTableTransport(baseUrl, fetcher)` from the remote entry and spread its methods into a stable source with your own `patch`, `remove` or `filterValues`. Supply `workingState` for persistence and `getRecordKey` for stable edit identity. Keep connection options stable until you intend to change connections. The host can customize `formatCell`, `renderToolbar`, `renderActions`, `selection`, `onOpenRowDetails` and `renderPanel`. The toolbar receives the controller, snapshot and model together, followed by the default controls.
+
 ## Run the demo
 
 Use Node.js 24 and pnpm.

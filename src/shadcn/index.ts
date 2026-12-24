@@ -1,3 +1,4 @@
+export { RemoteTableWorkbench, type RemoteTableWorkbenchProps, type WorkbenchContext } from './RemoteTableWorkbench.js'
 export { DataTable } from './DataTable.js'
 export type { DataTableProps, DataTableSelection } from './DataTable.js'
 export { TableWorkbench } from './TableWorkbench.js'
